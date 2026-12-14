@@ -1,0 +1,8 @@
+{
+  "name": "todo-pane",
+  "version": "0.1.0",
+  "description": "A to-do pane beside the chat that shows ~/.claude/todo.md and updates as the file changes",
+  "author": { "name": "CheyenneAtapour" },
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}
