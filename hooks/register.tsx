@@ -26,12 +26,13 @@ export const register: Register = on => {
 
   on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
     const { Box, Text } = $.ui.resolve(e)
-    const lines = (await read($, text)).split('\n').filter(l => l.trim() !== '')
+    const lines = (await read($, text)).replace(/\s+$/, '').split('\n')
     const items = lines.filter(l => /^\s*[-*]\s/.test(l)).length
     return (
       <Box flexDirection="column" backgroundColor="#1e1e2e" paddingX={1} flexGrow={1} height={e.viewport?.rows}>
         {lines.map(l =>
-          l.startsWith('# ') ? <Text bold color="#f5f5f5">{l.slice(2)}</Text>
+          l.trim() === '' ? <Text> </Text>
+          : l.startsWith('# ') ? <Text bold color="#f5f5f5">{l.slice(2)}</Text>
           : l.startsWith('## ') ? <Text bold color="#89dceb">{l.slice(3)}</Text>
           : <Text wrap="wrap" color="#e6e6e6">{l.replace(/^\s*[-*]\s/, '• ')}</Text>,
         )}
