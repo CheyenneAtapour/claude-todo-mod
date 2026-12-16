@@ -29,14 +29,16 @@ export const register: Register = on => {
     const lines = (await read($, text)).replace(/\s+$/, '').split('\n')
     const items = lines.filter(l => /^\s*[-*]\s/.test(l)).length
     return (
-      <Box flexDirection="column" backgroundColor="#1e1e2e" paddingX={1} flexGrow={1} height={e.viewport?.rows}>
-        {lines.map(l =>
-          l.trim() === '' ? <Text> </Text>
-          : l.startsWith('# ') ? <Text bold color="#f5f5f5">{l.slice(2)}</Text>
-          : l.startsWith('## ') ? <Text bold color="#89dceb">{l.slice(3)}</Text>
-          : <Text wrap="wrap" color="#e6e6e6">{l.replace(/^\s*[-*]\s/, '• ')}</Text>,
-        )}
-        <Text color="#a6adc8">{items} open</Text>
+      <Box flexDirection="column" backgroundColor="#1e1e2e" paddingX={1} flexGrow={1} minHeight={e.viewport?.rows}>
+        {lines.map((l, i) => (
+          <Box key={String(i)} flexShrink={0} minHeight={1}>
+            {l.trim() === '' ? <Text> </Text>
+            : l.startsWith('# ') ? <Text bold color="#f5f5f5">{l.slice(2)}</Text>
+            : l.startsWith('## ') ? <Text bold color="#89dceb">{l.slice(3)}</Text>
+            : <Text wrap="wrap" color="#e6e6e6">{l.replace(/^\s*[-*]\s/, '• ')}</Text>}
+          </Box>
+        ))}
+        <Box flexShrink={0}><Text color="#a6adc8">{items} open</Text></Box>
       </Box>
     )
   })
